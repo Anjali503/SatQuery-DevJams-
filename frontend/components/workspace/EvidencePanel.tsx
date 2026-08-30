@@ -74,6 +74,7 @@ function Summary({ result }: { result: RegionAnalysis }) {
 export function EvidencePanel({ open, onClose }: EvidencePanelProps) {
   const regionResult = useMapStore((s) => s.regionResult);
   const analyzing = useMapStore((s) => s.analyzing);
+  const evidence = useMapStore((s) => s.evidence);
 
   return (
     <AnimatePresence>
@@ -109,6 +110,22 @@ export function EvidencePanel({ open, onClose }: EvidencePanelProps) {
                 </div>
               ) : regionResult ? (
                 <Summary result={regionResult} />
+              ) : evidence ? (
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-2 rounded-hard border border-line bg-void-3/40 px-3 py-2">
+                    <span className="font-mono text-micro uppercase tracking-[0.12em] text-signal">
+                      {evidence.intent}
+                    </span>
+                  </div>
+                  <p className="text-small leading-relaxed text-ink-dim">
+                    {evidence.reply}
+                  </p>
+                  {evidence.stats && typeof evidence.stats === "object" && evidence.stats !== null && (
+                    <pre className="mt-2 overflow-x-auto rounded-hard border border-line bg-void p-3 font-mono text-micro text-ink-faint">
+                      {JSON.stringify(evidence.stats, null, 2)}
+                    </pre>
+                  )}
+                </div>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6 text-center">
                   <div className="flex h-9 w-9 items-center justify-center rounded-hard border border-line text-ink-faint">
